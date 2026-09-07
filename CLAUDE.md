@@ -67,6 +67,15 @@ Item photos and kit reference images are copied into the app documents dir by
 `src/lib/images.ts`; the DB stores the resulting `file://` URI, and deleting an
 item/photo also deletes its stored files.
 
+Team crests: the bundled files in `assets/logos/` are **generated two-tone
+silhouettes** (crest outline + extracted team colors), not real crests — an App
+Store IP requirement (guidelines 4.1/5.2.1: no trademarked club/league artwork
+in the binary or in store metadata/screenshots). Originals live in
+`assets/logos-original/`, which app code must **never** `require` (Metro only
+bundles referenced assets). Regenerate via `node scripts/silhouette-crests.mjs`
+(sharp devDependency); `src/config/teamLogos.ts` maps team ids to the bundled
+files.
+
 ### UI / navigation
 
 Screens in `src/app/`, reusable components in `src/components/` (`shared/` for
