@@ -1,11 +1,9 @@
 // AUTO-GENERATED — do not edit by hand.
-// The bundled files under assets/logos/ are generated two-tone silhouettes
-// (outline shape + extracted team colors, no trademarked artwork); the
-// original crests live in assets/logos-original/, which app code must never
-// require so it stays out of the binary. Regenerate the silhouettes with
-// `node scripts/silhouette-crests.mjs` after adding originals, then update
-// this map (all bundled files are .png, including former .svg sources).
+// Crests downloaded from football-logos.cc (see that site's license:
+// trademarked club/federation art, fan/non-commercial use only).
 // Layout: assets/logos/national/<country>, assets/logos/clubs/<country>.
+// Regenerate by re-running the logo download + codegen scripts after adding
+// files under assets/logos/.
 
 export interface TeamLogoEntry {
   /** English display name, used for picker search. */
@@ -26,7 +24,7 @@ export const TEAM_LOGOS: Record<string, TeamLogoEntry> = {
   },
   afghanistan: {
     name: "Afghanistan",
-    source: require("../../assets/logos/national/afghanistan.png") as number,
+    source: require("../../assets/logos/national/afghanistan.svg") as number,
   },
   ajax: {
     name: "Ajax",
@@ -58,7 +56,7 @@ export const TEAM_LOGOS: Record<string, TeamLogoEntry> = {
   },
   albania: {
     name: "Albania",
-    source: require("../../assets/logos/national/albania.png") as number,
+    source: require("../../assets/logos/national/albania.svg") as number,
   },
   albion: {
     name: "Albion Rovers",
@@ -71,7 +69,7 @@ export const TEAM_LOGOS: Record<string, TeamLogoEntry> = {
   },
   algeria: {
     name: "Algeria",
-    source: require("../../assets/logos/national/algeria.png") as number,
+    source: require("../../assets/logos/national/algeria.svg") as number,
   },
   "alianza-lima": {
     name: "Alianza Lima",
@@ -89,11 +87,11 @@ export const TEAM_LOGOS: Record<string, TeamLogoEntry> = {
   },
   "american-samoa": {
     name: "American Samoa",
-    source: require("../../assets/logos/national/american-samoa.png") as number,
+    source: require("../../assets/logos/national/american-samoa.svg") as number,
   },
   andorra: {
     name: "Andorra",
-    source: require("../../assets/logos/national/andorra.png") as number,
+    source: require("../../assets/logos/national/andorra.svg") as number,
   },
   angers: {
     name: "Angers",
@@ -101,20 +99,20 @@ export const TEAM_LOGOS: Record<string, TeamLogoEntry> = {
   },
   angola: {
     name: "Angola",
-    source: require("../../assets/logos/national/angola.png") as number,
+    source: require("../../assets/logos/national/angola.svg") as number,
   },
   anguilla: {
     name: "Anguilla",
-    source: require("../../assets/logos/national/anguilla.png") as number,
+    source: require("../../assets/logos/national/anguilla.svg") as number,
   },
   "antigua-and-barbuda": {
     name: "Antigua and Barbuda",
     source:
-      require("../../assets/logos/national/antigua-and-barbuda.png") as number,
+      require("../../assets/logos/national/antigua-and-barbuda.svg") as number,
   },
   argentina: {
     name: "Argentina",
-    source: require("../../assets/logos/national/argentina.png") as number,
+    source: require("../../assets/logos/national/argentina.svg") as number,
   },
   "argentinos-juniors": {
     name: "Argentinos Juniors",
@@ -123,7 +121,7 @@ export const TEAM_LOGOS: Record<string, TeamLogoEntry> = {
   },
   armenia: {
     name: "Armenia",
-    source: require("../../assets/logos/national/armenia.png") as number,
+    source: require("../../assets/logos/national/armenia.svg") as number,
   },
   arsenal: {
     name: "Arsenal",
@@ -136,7 +134,7 @@ export const TEAM_LOGOS: Record<string, TeamLogoEntry> = {
   },
   aruba: {
     name: "Aruba",
-    source: require("../../assets/logos/national/aruba.png") as number,
+    source: require("../../assets/logos/national/aruba.svg") as number,
   },
   "as-monaco": {
     name: "AS Monaco",
@@ -211,11 +209,11 @@ export const TEAM_LOGOS: Record<string, TeamLogoEntry> = {
   },
   australia: {
     name: "Australia",
-    source: require("../../assets/logos/national/australia.png") as number,
+    source: require("../../assets/logos/national/australia.svg") as number,
   },
   austria: {
     name: "Austria",
-    source: require("../../assets/logos/national/austria.png") as number,
+    source: require("../../assets/logos/national/austria.svg") as number,
   },
   auxerre: {
     name: "Auxerre",
@@ -223,11 +221,11 @@ export const TEAM_LOGOS: Record<string, TeamLogoEntry> = {
   },
   azerbaijan: {
     name: "Azerbaijan",
-    source: require("../../assets/logos/national/azerbaijan.png") as number,
+    source: require("../../assets/logos/national/azerbaijan.svg") as number,
   },
   bahamas: {
     name: "Bahamas",
-    source: require("../../assets/logos/national/bahamas.png") as number,
+    source: require("../../assets/logos/national/bahamas.svg") as number,
   },
   bahia: {
     name: "Bahia",
@@ -235,7 +233,7 @@ export const TEAM_LOGOS: Record<string, TeamLogoEntry> = {
   },
   bahrain: {
     name: "Bahrain",
-    source: require("../../assets/logos/national/bahrain.png") as number,
+    source: require("../../assets/logos/national/bahrain.svg") as number,
   },
   banfield: {
     name: "Banfield",
@@ -244,11 +242,11 @@ export const TEAM_LOGOS: Record<string, TeamLogoEntry> = {
   },
   bangladesh: {
     name: "Bangladesh",
-    source: require("../../assets/logos/national/bangladesh.png") as number,
+    source: require("../../assets/logos/national/bangladesh.svg") as number,
   },
   barbados: {
     name: "Barbados",
-    source: require("../../assets/logos/national/barbados.png") as number,
+    source: require("../../assets/logos/national/barbados.svg") as number,
   },
   barcelona: {
     name: "Barcelona",
@@ -276,11 +274,11 @@ export const TEAM_LOGOS: Record<string, TeamLogoEntry> = {
   },
   belarus: {
     name: "Belarus",
-    source: require("../../assets/logos/national/belarus.png") as number,
+    source: require("../../assets/logos/national/belarus.svg") as number,
   },
   belgium: {
     name: "Belgium",
-    source: require("../../assets/logos/national/belgium.png") as number,
+    source: require("../../assets/logos/national/belgium.svg") as number,
   },
   belgrano: {
     name: "Belgrano",
@@ -289,7 +287,7 @@ export const TEAM_LOGOS: Record<string, TeamLogoEntry> = {
   },
   belize: {
     name: "Belize",
-    source: require("../../assets/logos/national/belize.png") as number,
+    source: require("../../assets/logos/national/belize.svg") as number,
   },
   benfica: {
     name: "Benfica",
@@ -297,11 +295,11 @@ export const TEAM_LOGOS: Record<string, TeamLogoEntry> = {
   },
   benin: {
     name: "Benin",
-    source: require("../../assets/logos/national/benin.png") as number,
+    source: require("../../assets/logos/national/benin.svg") as number,
   },
   bermuda: {
     name: "Bermuda",
-    source: require("../../assets/logos/national/bermuda.png") as number,
+    source: require("../../assets/logos/national/bermuda.svg") as number,
   },
   besiktas: {
     name: "Beşiktaş",
@@ -309,7 +307,7 @@ export const TEAM_LOGOS: Record<string, TeamLogoEntry> = {
   },
   bhutan: {
     name: "Bhutan",
-    source: require("../../assets/logos/national/bhutan.png") as number,
+    source: require("../../assets/logos/national/bhutan.svg") as number,
   },
   "boca-juniors": {
     name: "Boca Juniors",
@@ -330,7 +328,7 @@ export const TEAM_LOGOS: Record<string, TeamLogoEntry> = {
   },
   bonaire: {
     name: "Bonaire",
-    source: require("../../assets/logos/national/bonaire.png") as number,
+    source: require("../../assets/logos/national/bonaire.svg") as number,
   },
   "borussia-dortmund": {
     name: "Borussia Dortmund",
@@ -345,7 +343,7 @@ export const TEAM_LOGOS: Record<string, TeamLogoEntry> = {
   "bosnia-and-herzegovina": {
     name: "Bosnia and Herzegovina",
     source:
-      require("../../assets/logos/national/bosnia-and-herzegovina.png") as number,
+      require("../../assets/logos/national/bosnia-and-herzegovina.svg") as number,
   },
   "boston-river": {
     name: "Boston River",
@@ -358,7 +356,7 @@ export const TEAM_LOGOS: Record<string, TeamLogoEntry> = {
   },
   botswana: {
     name: "Botswana",
-    source: require("../../assets/logos/national/botswana.png") as number,
+    source: require("../../assets/logos/national/botswana.svg") as number,
   },
   bournemouth: {
     name: "Bournemouth",
@@ -367,7 +365,7 @@ export const TEAM_LOGOS: Record<string, TeamLogoEntry> = {
   },
   brazil: {
     name: "Brazil",
-    source: require("../../assets/logos/national/brazil.png") as number,
+    source: require("../../assets/logos/national/brazil.svg") as number,
   },
   brentford: {
     name: "Brentford",
@@ -384,27 +382,27 @@ export const TEAM_LOGOS: Record<string, TeamLogoEntry> = {
   "british-virgin-islands": {
     name: "British Virgin Islands",
     source:
-      require("../../assets/logos/national/british-virgin-islands.png") as number,
+      require("../../assets/logos/national/british-virgin-islands.svg") as number,
   },
   brunei: {
     name: "Brunei",
-    source: require("../../assets/logos/national/brunei.png") as number,
+    source: require("../../assets/logos/national/brunei.svg") as number,
   },
   bulgaria: {
     name: "Bulgaria",
-    source: require("../../assets/logos/national/bulgaria.png") as number,
+    source: require("../../assets/logos/national/bulgaria.svg") as number,
   },
   "burkina-faso": {
     name: "Burkina Faso",
-    source: require("../../assets/logos/national/burkina-faso.png") as number,
+    source: require("../../assets/logos/national/burkina-faso.svg") as number,
   },
   burundi: {
     name: "Burundi",
-    source: require("../../assets/logos/national/burundi.png") as number,
+    source: require("../../assets/logos/national/burundi.svg") as number,
   },
   "cabo-verde": {
     name: "Cabo Verde",
-    source: require("../../assets/logos/national/cabo-verde.png") as number,
+    source: require("../../assets/logos/national/cabo-verde.svg") as number,
   },
   cagliari: {
     name: "Cagliari",
@@ -412,23 +410,23 @@ export const TEAM_LOGOS: Record<string, TeamLogoEntry> = {
   },
   cambodia: {
     name: "Cambodia",
-    source: require("../../assets/logos/national/cambodia.png") as number,
+    source: require("../../assets/logos/national/cambodia.svg") as number,
   },
   cameroon: {
     name: "Cameroon",
-    source: require("../../assets/logos/national/cameroon.png") as number,
+    source: require("../../assets/logos/national/cameroon.svg") as number,
   },
   canada: {
     name: "Canada",
-    source: require("../../assets/logos/national/canada.png") as number,
+    source: require("../../assets/logos/national/canada.svg") as number,
   },
   catalonia: {
     name: "Catalonia",
-    source: require("../../assets/logos/national/catalonia.png") as number,
+    source: require("../../assets/logos/national/catalonia.svg") as number,
   },
   "cayman-islands": {
     name: "Cayman Islands",
-    source: require("../../assets/logos/national/cayman-islands.png") as number,
+    source: require("../../assets/logos/national/cayman-islands.svg") as number,
   },
   "cd-guadalajara": {
     name: "CD Guadalajara",
@@ -446,7 +444,7 @@ export const TEAM_LOGOS: Record<string, TeamLogoEntry> = {
   "central-african-republic": {
     name: "Central African Republic",
     source:
-      require("../../assets/logos/national/central-african-republic.png") as number,
+      require("../../assets/logos/national/central-african-republic.svg") as number,
   },
   "central-cordoba": {
     name: "Central Córdoba",
@@ -483,7 +481,7 @@ export const TEAM_LOGOS: Record<string, TeamLogoEntry> = {
   },
   chad: {
     name: "Chad",
-    source: require("../../assets/logos/national/chad.png") as number,
+    source: require("../../assets/logos/national/chad.svg") as number,
   },
   chapecoense: {
     name: "Chapecoense",
@@ -505,7 +503,7 @@ export const TEAM_LOGOS: Record<string, TeamLogoEntry> = {
   },
   chile: {
     name: "Chile",
-    source: require("../../assets/logos/national/chile.png") as number,
+    source: require("../../assets/logos/national/chile.svg") as number,
   },
   china: {
     name: "China",
@@ -536,7 +534,7 @@ export const TEAM_LOGOS: Record<string, TeamLogoEntry> = {
   },
   colombia: {
     name: "Colombia",
-    source: require("../../assets/logos/national/colombia.png") as number,
+    source: require("../../assets/logos/national/colombia.svg") as number,
   },
   colon: {
     name: "Club Atlético Colón",
