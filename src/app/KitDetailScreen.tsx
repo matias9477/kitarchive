@@ -26,6 +26,7 @@ import {
   type HeroGalleryHandle,
 } from "@/components/kits/HeroGallery";
 import { PhotoViewer } from "@/components/kits/PhotoViewer";
+import { kitName, kitNote } from "@/features/catalogue/kitText";
 import { useCatalogueStore } from "@/features/catalogue/catalogueStore";
 import { useWishlistStore } from "@/features/wishlist/wishlistStore";
 import { getItemsByKit } from "@/features/collection/collectionService";
@@ -107,10 +108,15 @@ export const KitDetailScreen: React.FC<Props> = ({ route }) => {
     await addKitImage(kitId, uri);
   };
 
+  const name = kitName(t, detail.kit.id);
+  const note = kitNote(t, detail.kit);
+
   const imageQuery = kitImageQuery({
     teamName: detail.teamName,
     eraLabel: detail.eraLabel,
-    kitTypeLabel: t(`enums.kitType.${detail.kit.type}`),
+    kitTypeLabel: [t(`enums.kitType.${detail.kit.type}`), name]
+      .filter(Boolean)
+      .join(" "),
     manufacturerName: detail.manufacturerName,
     suffix: t("kitDetail.imageSearchSuffix"),
   });
@@ -194,6 +200,7 @@ export const KitDetailScreen: React.FC<Props> = ({ route }) => {
             overlayLabels={[
               detail.eraLabel,
               t(`enums.kitType.${detail.kit.type}`).toUpperCase(),
+              ...(name ? [name] : []),
               ...(detail.manufacturerName ? [detail.manufacturerName] : []),
             ]}
             overlayTitle={detail.teamName}
@@ -232,7 +239,7 @@ export const KitDetailScreen: React.FC<Props> = ({ route }) => {
         </View>
 
         {/* Competitions + story — identity lives on the image shelf now */}
-        {detail.competitions.length > 0 || detail.kit.description ? (
+        {detail.competitions.length > 0 || note ? (
           <View style={{ gap: spacing.sm }}>
             {detail.competitions.length > 0 ? (
               <View style={styles.chips}>
@@ -241,9 +248,9 @@ export const KitDetailScreen: React.FC<Props> = ({ route }) => {
                 ))}
               </View>
             ) : null}
-            {detail.kit.description ? (
+            {note ? (
               <AppText variant="bodySm" color={colors.onSurfaceVariant}>
-                {detail.kit.description}
+                {note}
               </AppText>
             ) : null}
           </View>

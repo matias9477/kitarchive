@@ -1,4 +1,5 @@
 import { and, asc, desc, eq, inArray, like, or, sql } from "drizzle-orm";
+import { KIT_TYPES } from "@/config/constants";
 import { getDb } from "@/db/client";
 import {
   addons,
@@ -172,10 +173,18 @@ const toSummaries = async (rows: JoinedKitRow[]): Promise<KitSummary[]> => {
   }));
 };
 
+/** Home, away, third… as in KIT_TYPES, then by id so the order is stable. */
+const typeOrder = sql`CASE ${kits.type} ${sql.join(
+  KIT_TYPES.map((type, i) => sql`WHEN ${type} THEN ${i}`),
+  sql` `,
+)} END, ${kits.id}`;
+
 export const getKitSummariesByEra = async (
   eraId: string,
 ): Promise<KitSummary[]> =>
-  toSummaries(await selectJoinedKits().where(eq(kits.eraId, eraId)));
+  toSummaries(
+    await selectJoinedKits().where(eq(kits.eraId, eraId)).orderBy(typeOrder),
+  );
 
 export const getKitSummariesByTeam = async (
   teamId: string,
@@ -183,7 +192,7 @@ export const getKitSummariesByTeam = async (
   toSummaries(
     await selectJoinedKits()
       .where(eq(kits.teamId, teamId))
-      .orderBy(desc(eras.startYear)),
+      .orderBy(desc(eras.startYear), asc(eras.id), typeOrder),
   );
 
 export const getKitSummariesByIds = async (

@@ -26,6 +26,7 @@ import {
   type HeroGalleryHandle,
 } from "@/components/kits/HeroGallery";
 import { PhotoViewer } from "@/components/kits/PhotoViewer";
+import { kitName } from "@/features/catalogue/kitText";
 import { useCollectionStore } from "@/features/collection/collectionStore";
 import type { ItemPhoto } from "@/features/collection/types";
 import type { RootStackParamList } from "@/navigation/types";
@@ -96,10 +97,14 @@ export const ItemDetailScreen: React.FC<Props> = ({ route }) => {
     }
   };
 
+  const name = kitName(t, item.kitId);
+
   const imageQuery = kitImageQuery({
     teamName: detail.teamName,
     eraLabel: detail.eraLabel,
-    kitTypeLabel: t(`enums.kitType.${detail.kitType}`),
+    kitTypeLabel: [t(`enums.kitType.${detail.kitType}`), name]
+      .filter(Boolean)
+      .join(" "),
     manufacturerName: detail.manufacturerName,
     suffix: t("kitDetail.imageSearchSuffix"),
   });
@@ -238,6 +243,7 @@ export const ItemDetailScreen: React.FC<Props> = ({ route }) => {
           overlayLabels={[
             detail.eraLabel,
             t(`enums.kitType.${detail.kitType}`).toUpperCase(),
+            ...(name ? [name] : []),
             ...(detail.manufacturerName ? [detail.manufacturerName] : []),
           ]}
           overlayTitle={detail.teamName}
@@ -275,6 +281,7 @@ export const ItemDetailScreen: React.FC<Props> = ({ route }) => {
             <AppText variant="title">{detail.teamName}</AppText>
             <AppText variant="labelSm" color={colors.onSurfaceVariant}>
               {detail.eraLabel} · {t(`enums.kitType.${detail.kitType}`)}
+              {name ? ` · ${name}` : ""}
             </AppText>
           </View>
           <Ionicons name="chevron-forward" size={18} color={colors.outline} />

@@ -1,8 +1,11 @@
+import { argentinaMatchShirts } from "./argentinaMatchShirts";
+import { buildMatchShirtSeeds } from "./matchShirts";
 import { LATEST_SEASON_START } from "./season";
 import type { EraSeed, KitCompetitionSeed, KitSeed } from "./types";
 
 /**
- * Argentina national-team kit cycles ~1990 → 2026 with home/away kits.
+ * Argentina: generated home/away kits per cycle, ~1990 → present, plus the
+ * curated match shirts in argentinaMatchShirts.ts (1908 → present).
  * Cycles follow shirt releases, not club seasons (spec §7.2). Best-effort
  * data — correct in-app; the seeder never overwrites existing rows.
  */
@@ -53,7 +56,7 @@ const CURATED_CYCLES: Cycle[] = [
     manufacturerId: "reebok",
     note: "Brief Reebok era.",
   },
-  { start: 2000, end: 2001, manufacturerId: "adidas" },
+  { start: 2000, end: 2001, manufacturerId: "reebok" },
   {
     start: 2002,
     end: 2003,
@@ -187,7 +190,7 @@ const cycleLabel = ({ start, end }: Cycle) => {
 
 const cycleEraId = ({ start, end }: Cycle) => `${TEAM}-${start}-${end}`;
 
-export const argentinaEraSeeds: EraSeed[] = CYCLES.map((c) => ({
+const cycleEras: EraSeed[] = CYCLES.map((c) => ({
   id: cycleEraId(c),
   teamId: TEAM,
   startYear: c.start,
@@ -196,22 +199,31 @@ export const argentinaEraSeeds: EraSeed[] = CYCLES.map((c) => ({
   source: "seed",
 }));
 
-export const argentinaKitSeeds: KitSeed[] = CYCLES.flatMap((c) =>
-  (["home", "away"] as const).map((type) => ({
-    id: `${cycleEraId(c)}-${type}`,
-    teamId: TEAM,
-    eraId: cycleEraId(c),
-    type,
-    manufacturerId: c.manufacturerId,
-    description: type === "home" ? (c.note ?? null) : null,
-    source: "seed" as const,
-  })),
-);
+const matchShirts = buildMatchShirtSeeds(TEAM, argentinaMatchShirts, cycleEras);
 
-export const argentinaKitCompetitionSeeds: KitCompetitionSeed[] =
-  CYCLES.flatMap((c) =>
+export const argentinaEraSeeds: EraSeed[] = [...cycleEras, ...matchShirts.eras];
+
+export const argentinaKitSeeds: KitSeed[] = [
+  ...CYCLES.flatMap((c) =>
+    (["home", "away"] as const).map((type) => ({
+      id: `${cycleEraId(c)}-${type}`,
+      teamId: TEAM,
+      eraId: cycleEraId(c),
+      type,
+      manufacturerId: c.manufacturerId,
+      description: type === "home" ? (c.note ?? null) : null,
+      source: "seed" as const,
+    })),
+  ),
+  ...matchShirts.kits,
+];
+
+export const argentinaKitCompetitionSeeds: KitCompetitionSeed[] = [
+  ...CYCLES.flatMap((c) =>
     (c.competitions ?? []).flatMap((competitionId) => [
       { kitId: `${cycleEraId(c)}-home`, competitionId },
       { kitId: `${cycleEraId(c)}-away`, competitionId },
     ]),
-  );
+  ),
+  ...matchShirts.kitCompetitions,
+];

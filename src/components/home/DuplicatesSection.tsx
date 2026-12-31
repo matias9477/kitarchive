@@ -6,6 +6,7 @@ import { useTheme } from "@/theme/index";
 import { Section } from "@/components/shared/Section";
 import { StatRow } from "@/components/shared/StatRow";
 import { ExpandToggle } from "@/components/shared/ExpandToggle";
+import { kitName } from "@/features/catalogue/kitText";
 import type { KitSummary } from "@/features/catalogue/types";
 
 interface DuplicatesSectionProps {
@@ -34,9 +35,14 @@ export const DuplicatesSection: React.FC<DuplicatesSectionProps> = ({
         {visible.map(({ kit, count }) => (
           <StatRow
             key={kit.kit.id}
-            label={`${kit.teamName} · ${kit.eraLabel} · ${t(
-              `enums.kitType.${kit.kit.type}`,
-            )}`}
+            label={[
+              kit.teamName,
+              kit.eraLabel,
+              t(`enums.kitType.${kit.kit.type}`),
+              kitName(t, kit.kit.id),
+            ]
+              .filter(Boolean)
+              .join(" · ")}
             value={`×${count}`}
             labelVariant="bodySm"
             onPress={() =>

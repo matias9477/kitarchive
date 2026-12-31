@@ -18,6 +18,7 @@ import {
 import { nationEraSeeds, nationKitSeeds } from "./nations";
 import { worldCountrySeeds, worldNationTeamSeeds } from "./world";
 import { clubEraSeeds, clubKitSeeds, clubTeamSeeds } from "./clubs";
+import { applyManufacturerCorrections } from "./corrections";
 import { LATEST_SEASON_START } from "./season";
 import type { SeedBundle } from "./types";
 
@@ -25,8 +26,9 @@ import type { SeedBundle } from "./types";
  * Bump when the seed data grows. The seeder is insert-only (ON CONFLICT DO
  * NOTHING on stable IDs): new versions add rows, but rows already in the DB —
  * including seed rows the user has corrected in-app — are never overwritten.
+ * Facts we shipped wrong are fixed by targeted updates in corrections.ts.
  */
-export const SEED_VERSION = 3;
+export const SEED_VERSION = 4;
 
 /**
  * The stored version also encodes the season horizon (season.ts), so the
@@ -102,6 +104,11 @@ export const applySeed = async (
   await insertIgnoring(typedDb, schema.eras, bundle.eras);
   await insertIgnoring(typedDb, schema.kits, bundle.kits);
   await insertIgnoring(typedDb, schema.kitCompetitions, bundle.kitCompetitions);
+
+  await applyManufacturerCorrections(
+    typedDb,
+    Math.floor(currentVersion / 10_000),
+  );
 
   await typedDb
     .update(schema.settings)
