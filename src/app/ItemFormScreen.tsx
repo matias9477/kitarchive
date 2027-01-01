@@ -27,6 +27,7 @@ import { TextField } from "@/components/shared/TextField";
 import { ChoiceField } from "@/components/shared/ChoiceField";
 import { PickerField } from "@/components/shared/PickerField";
 import { Section } from "@/components/shared/Section";
+import { kitName } from "@/features/catalogue/kitText";
 import { useCatalogueStore } from "@/features/catalogue/catalogueStore";
 import { useCollectionStore } from "@/features/collection/collectionStore";
 import { getItemDetail } from "@/features/collection/collectionService";
@@ -215,10 +216,13 @@ export const ItemFormScreen: React.FC<Props> = ({ route, navigation }) => {
             {kitSummary.teamName} · {t(`enums.kitType.${kitSummary.kit.type}`)}
           </AppText>
           <AppText variant="labelSm" color={colors.onSurfaceVariant}>
-            {kitSummary.eraLabel}
-            {kitSummary.manufacturerName
-              ? ` · ${kitSummary.manufacturerName}`
-              : ""}
+            {[
+              kitSummary.eraLabel,
+              kitName(t, kitSummary.kit.id),
+              kitSummary.manufacturerName,
+            ]
+              .filter(Boolean)
+              .join(" · ")}
           </AppText>
         </View>
       ) : null}

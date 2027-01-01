@@ -5,6 +5,8 @@ import * as Localization from "expo-localization";
 import type { LanguageCode } from "@/config/types";
 import en from "./locales/en.json";
 import es from "./locales/es.json";
+import kitsEn from "./locales/kits.en.json";
+import kitsEs from "./locales/kits.es.json";
 
 /** Languages the app ships translations for. English is the fallback. */
 export const SUPPORTED_LANGUAGES: readonly LanguageCode[] = [
@@ -30,7 +32,10 @@ export const currentLocaleTag = (): string =>
 
 void i18n.use(initReactI18next).init({
   compatibilityJSON: "v4",
-  resources: { en: { translation: en }, es: { translation: es } },
+  resources: {
+    en: { translation: { ...en, kits: kitsEn } },
+    es: { translation: { ...es, kits: kitsEs } },
+  },
   lng: resolveLanguage("system"),
   fallbackLng: "en",
   interpolation: { escapeValue: false },

@@ -9,6 +9,7 @@ import { Chip } from "@/components/shared/Chip";
 import { EmptyState } from "@/components/shared/EmptyState";
 import { KitPlaceholder } from "@/components/kits/KitPlaceholder";
 import { TeamRow } from "@/components/kits/TeamRow";
+import { kitName } from "@/features/catalogue/kitText";
 import { useCatalogueStore } from "@/features/catalogue/catalogueStore";
 import {
   getSuggestedTeams,
@@ -71,8 +72,13 @@ export const AddShirtScreen: React.FC = () => {
           {summary.teamName} · {t(`enums.kitType.${summary.kit.type}`)}
         </AppText>
         <AppText variant="labelSm" color={colors.onSurfaceVariant}>
-          {summary.eraLabel}
-          {summary.manufacturerName ? ` · ${summary.manufacturerName}` : ""}
+          {[
+            summary.eraLabel,
+            kitName(t, summary.kit.id),
+            summary.manufacturerName,
+          ]
+            .filter(Boolean)
+            .join(" · ")}
         </AppText>
       </View>
       {summary.ownedCount > 0 ? (

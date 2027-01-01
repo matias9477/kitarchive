@@ -43,12 +43,20 @@ export const manufacturerSeeds: ManufacturerSeed[] = [
   { id: "hummel", name: "Hummel", ...seed },
   { id: "joma", name: "Joma", ...seed },
   { id: "marathon", name: "Marathon", ...seed },
+  { id: "uribarri", name: "Uribarri", ...seed },
+  { id: "sportlandia", name: "Sportlandia", ...seed },
+  { id: "noceto", name: "Noceto", ...seed },
+  { id: "industria-lanus", name: "Industria Lanús", ...seed },
+  { id: "gath-chaves", name: "Gath & Chaves", ...seed },
+  { id: "masllorens-hermanos", name: "Masllorens Hermanos", ...seed },
+  { id: "st-margaret", name: "St. Margaret", ...seed },
 ];
 
 export const competitionSeeds: CompetitionSeed[] = [
   { id: "primera-division", name: "Primera División (Argentina)", ...seed },
   { id: "copa-libertadores", name: "Copa Libertadores", ...seed },
   { id: "copa-sudamericana", name: "Copa Sudamericana", ...seed },
+  { id: "copa-mercosur", name: "Copa Mercosur", ...seed },
   { id: "intercontinental-cup", name: "Intercontinental Cup", ...seed },
   { id: "club-world-cup", name: "FIFA Club World Cup", ...seed },
   { id: "world-cup", name: "FIFA World Cup", ...seed },

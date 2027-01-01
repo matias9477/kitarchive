@@ -1,0 +1,157 @@
+import type { MatchShirt } from "./matchShirts";
+
+/**
+ * Argentina match shirts beyond the generated home/away pairs (argentina.ts):
+ * one-off specials and every cycle before 1990. Names and notes live in
+ * i18n/locales/kits.*.json, keyed by kit id.
+ */
+export const argentinaMatchShirts: MatchShirt[] = [
+  {
+    era: "2026-2027",
+    type: "special",
+    manufacturerId: "adidas",
+    variant: "messi-farewell",
+  },
+  {
+    era: "2024-2025",
+    type: "special",
+    manufacturerId: "adidas",
+    variant: "adidas-50-years",
+  },
+  {
+    era: "2000-2001",
+    type: "home",
+    manufacturerId: "adidas",
+    variant: "adidas",
+  },
+  {
+    era: "2000-2001",
+    type: "away",
+    manufacturerId: "adidas",
+    variant: "adidas",
+  },
+  {
+    era: "1990-1991",
+    type: "special",
+    manufacturerId: "adidas",
+    variant: "linfield",
+  },
+  { era: "1989-1990", type: "home", manufacturerId: "adidas" },
+  { era: "1988", type: "home", manufacturerId: "le-coq-sportif" },
+  { era: "1988", type: "away", manufacturerId: "le-coq-sportif" },
+  {
+    era: "1986",
+    type: "home",
+    manufacturerId: "le-coq-sportif",
+    competitions: ["world-cup"],
+  },
+  {
+    era: "1986",
+    type: "away",
+    manufacturerId: "le-coq-sportif",
+    competitions: ["world-cup"],
+  },
+  {
+    era: "1986",
+    type: "special",
+    manufacturerId: "le-coq-sportif",
+    variant: "england",
+    competitions: ["world-cup"],
+  },
+  { era: "1984", type: "home", manufacturerId: "le-coq-sportif" },
+  {
+    era: "1982",
+    type: "home",
+    manufacturerId: "le-coq-sportif",
+    competitions: ["world-cup"],
+  },
+  { era: "1982", type: "away", manufacturerId: "le-coq-sportif" },
+  { era: "1980", type: "home", manufacturerId: "le-coq-sportif" },
+  { era: "1980", type: "away", manufacturerId: "le-coq-sportif" },
+  { era: "1980", type: "third", manufacturerId: "le-coq-sportif" },
+  {
+    era: "1978",
+    type: "home",
+    manufacturerId: "adidas",
+    competitions: ["world-cup"],
+  },
+  { era: "1978", type: "away", manufacturerId: "adidas" },
+  { era: "1978", type: "third", manufacturerId: "adidas" },
+  { era: "1977", type: "third", manufacturerId: "adidas" },
+  {
+    era: "1976",
+    type: "home",
+    manufacturerId: "uribarri",
+    variant: "white-base",
+  },
+  {
+    era: "1976",
+    type: "home",
+    manufacturerId: "uribarri",
+    variant: "sky-blue-base",
+  },
+  {
+    era: "1974",
+    type: "home",
+    manufacturerId: "adidas",
+    competitions: ["world-cup"],
+  },
+  {
+    era: "1974",
+    type: "away",
+    manufacturerId: "adidas",
+    competitions: ["world-cup"],
+  },
+  { era: "1970", type: "away", manufacturerId: "uribarri" },
+  { era: "1968", type: "home", manufacturerId: "uribarri" },
+  { era: "1968", type: "away", manufacturerId: "uribarri" },
+  {
+    era: "1966",
+    type: "home",
+    manufacturerId: "sportlandia",
+    competitions: ["world-cup"],
+  },
+  { era: "1966", type: "away", manufacturerId: "sportlandia" },
+  { era: "1964", type: "home", manufacturerId: "noceto" },
+  {
+    era: "1962",
+    type: "home",
+    manufacturerId: "industria-lanus",
+    competitions: ["world-cup"],
+  },
+  {
+    era: "1962",
+    type: "away",
+    manufacturerId: "industria-lanus",
+    competitions: ["world-cup"],
+  },
+  {
+    era: "1958",
+    type: "home",
+    manufacturerId: "industria-lanus",
+    competitions: ["world-cup"],
+  },
+  {
+    era: "1958",
+    type: "special",
+    manufacturerId: null,
+    variant: "malmo",
+    competitions: ["world-cup"],
+  },
+  {
+    era: "1934",
+    type: "home",
+    manufacturerId: "gath-chaves",
+    competitions: ["world-cup"],
+  },
+  {
+    era: "1930",
+    type: "home",
+    manufacturerId: "gath-chaves",
+    competitions: ["world-cup"],
+  },
+  { era: "1928", type: "home", manufacturerId: "masllorens-hermanos" },
+  { era: "1926", type: "away", manufacturerId: null },
+  { era: "1919", type: "special", manufacturerId: null, variant: "light-blue" },
+  { era: "1908", type: "home", manufacturerId: "st-margaret" },
+];

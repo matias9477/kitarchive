@@ -17,6 +17,7 @@ export type KitType =
   | "home"
   | "away"
   | "third"
+  | "fourth"
   | "goalkeeper"
   | "special"
   | "commemorative"

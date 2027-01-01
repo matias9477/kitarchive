@@ -7,6 +7,7 @@ import { useTheme } from "@/theme/index";
 import { AppText } from "@/components/shared/AppText";
 import { Chip } from "@/components/shared/Chip";
 import { KitImageView } from "./KitImageView";
+import { kitName } from "@/features/catalogue/kitText";
 import type { KitSummary } from "@/features/catalogue/types";
 import type { CollectionItemSummary } from "@/features/collection/types";
 
@@ -53,6 +54,10 @@ export const KitTile: React.FC<KitTileProps> = ({
   const item = itemSummary?.item ?? null;
   const kitType = isItem(summary) ? summary.kitType : summary.kit.type;
   const typeLabel = t(`enums.kitType.${kitType}`);
+  const name = kitName(
+    t,
+    isItem(summary) ? summary.item.kitId : summary.kit.id,
+  );
   const { teamName, eraLabel, imageUri } = summary;
 
   const backLine =
@@ -128,7 +133,7 @@ export const KitTile: React.FC<KitTileProps> = ({
           style={styles.compactDetail}
         >
           {detail ??
-            [showTeam ? typeLabel : null, eraLabel, backLine || metaLine]
+            [showTeam ? typeLabel : null, name, eraLabel, backLine || metaLine]
               .filter(Boolean)
               .join(" · ")}
         </AppText>
@@ -183,7 +188,9 @@ export const KitTile: React.FC<KitTileProps> = ({
             color={colors.onSurfaceVariant}
             numberOfLines={1}
           >
-            {[eraLabel, item ? backLine : metaLine].filter(Boolean).join(" · ")}
+            {[eraLabel, name, item ? backLine : metaLine]
+              .filter(Boolean)
+              .join(" · ")}
           </AppText>
           {detail ? (
             <AppText
@@ -250,13 +257,13 @@ export const KitTile: React.FC<KitTileProps> = ({
         <AppText variant="title" numberOfLines={1}>
           {teamName}
         </AppText>
-        {metaLine ? (
+        {name || metaLine ? (
           <AppText
             variant="labelSm"
             color={colors.onSurfaceVariant}
             numberOfLines={1}
           >
-            {metaLine}
+            {[name, metaLine].filter(Boolean).join(" • ")}
           </AppText>
         ) : null}
         {detail ? (

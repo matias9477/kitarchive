@@ -51,9 +51,16 @@ seed rows are never overwritten — bumping the version only _adds_ rows. The
 stored version also encodes the current year (`seed/season.ts`), so
 season/cycle rows extend to the present automatically each January. Every
 catalogue row carries `source: 'seed' | 'user'`. Seed data is best-effort
-historical research (Boca 1995/96→present, Argentina 1990→present, top-10
-national teams 2014→present); referential integrity is enforced by
+historical research (every known match shirt of Boca 1905→present and Argentina
+1908→present, top-10 national teams 2014→present); referential integrity is enforced by
 `src/db/seed/__tests__/seed.test.ts` — run it after touching seed files.
+
+Boca/Argentina home/away pairs are generated; everything else is one row per
+design in `bocaMatchShirts.ts` / `argentinaMatchShirts.ts`. Their names and notes
+live in `src/i18n/locales/kits.{en,es}.json` keyed by kit ID (read via
+`features/catalogue/kitText.ts`); two shirts of one type in a season need
+distinct names. Wrong facts already shipped need an entry in
+`seed/corrections.ts`, since a seed-file fix never reaches existing installs.
 
 ### Feature modules (`src/features/<feature>/`)
 

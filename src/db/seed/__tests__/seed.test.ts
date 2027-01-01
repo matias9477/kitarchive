@@ -1,3 +1,5 @@
+import kitsEn from "@/i18n/locales/kits.en.json";
+import kitsEs from "@/i18n/locales/kits.es.json";
 import {
   addonSeeds,
   competitionSeeds,
@@ -101,10 +103,28 @@ describe("catalogue seed integrity", () => {
   it("covers the primary collections deeply", () => {
     expect(
       kits.filter((k) => k.teamId === "boca-juniors").length,
-    ).toBeGreaterThanOrEqual(60);
+    ).toBeGreaterThanOrEqual(130);
     expect(
       kits.filter((k) => k.teamId === "argentina").length,
-    ).toBeGreaterThanOrEqual(48);
+    ).toBeGreaterThanOrEqual(93);
+  });
+
+  it("kit texts exist in both languages and belong to a seeded kit", () => {
+    const kitIds = new Set(ids(kits));
+    const fields = (texts: Record<string, object>) =>
+      Object.entries(texts).map(([id, text]) => [id, Object.keys(text)]);
+    expect(fields(kitsEs)).toEqual(fields(kitsEn));
+    for (const id of Object.keys(kitsEn)) expect(kitIds).toContain(id);
+  });
+
+  it("shirts of one type in a season have distinct names", () => {
+    for (const texts of [kitsEn, kitsEs]) {
+      const names: Record<string, { name?: string; note?: string }> = texts;
+      const labels = kits.map((k) =>
+        [k.eraId, k.type, names[k.id]?.name].join("|"),
+      );
+      expect(new Set(labels).size).toBe(labels.length);
+    }
   });
 
   it("season seeds extend to the current year (next season available)", () => {
